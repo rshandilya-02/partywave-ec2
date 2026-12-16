@@ -1,0 +1,103 @@
+﻿nav>strong{position:relative}
+nav .hiddenStar{position:absolute;top:-12px;right:-17px;z-index:1;width:22px;height:22px;padding:0;border:0;background:none;color:#ffe7a3;font-size:13px;opacity:.67;rotate:9deg;transition:scale .3s,opacity .3s}
+nav .hiddenStar:hover,nav .hiddenStar:focus-visible{opacity:1;scale:1.28;filter:drop-shadow(0 0 6px gold)}
+html.hunting{scroll-behavior:auto;overscroll-behavior:none;overflow-anchor:none}
+.hunting #root{padding-top:74px;padding-bottom:calc(120px + var(--huntDepth,0px))}
+.hunt{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:0;background:none;border:0;overflow:hidden;color:#fff;user-select:none;touch-action:none;outline:none}
+.hunt::backdrop{background:#08062655}
+.huntWorld{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.huntActor{position:absolute;top:0;left:0;pointer-events:none;will-change:transform}
+.huntActor>div{position:absolute;left:-24px;top:-50px;width:48px;height:50px;transform:scaleX(var(--dir));filter:drop-shadow(0 0 3px #fff9ce) drop-shadow(0 6px 9px #08062f)}
+.huntActor .kitty{width:100%;height:100%}
+.huntActor[data-action="air"]>div{scale:.94 1.07;rotate:calc(var(--dir)*9deg)}
+.huntActor[data-action="run"] .kitty{animation:huntRun .14s alternate infinite}
+.huntActor[data-action="climb"] .paw{animation:stride .22s alternate infinite}
+.huntActor[data-action="climb"] .right{animation-delay:-.22s}
+.huntActor[data-action="ball"]>div{width:37px;height:37px;top:-37px;left:-18.5px;rotate:var(--spin);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 25% 20%,#fff,#61f9ed90 23%,#5e27d6);border:2px solid #9affec;box-shadow:0 0 18px #68ffdc;filter:none}
+.huntActor[data-action="ball"] .kitty{width:125%;height:125%;translate:-10% -12%}
+@keyframes huntRun{to{translate:0 -4px;rotate:7deg}}
+.huntHud,.huntKeys,.huntTouch{position:absolute;left:50%;translate:-50%;display:flex;align-items:center;gap:12px;border:1px solid #ffffff28;box-shadow:0 4px 22px #05031f66;background:#140f29f5;border-radius:18px;padding:8px 12px}
+.huntHud{width:min(670px,96vw);top:9px}
+.huntHud button,.huntTouch button{width:36px;height:36px;padding:0;flex-shrink:0}
+.huntHud time{font-variant-numeric:tabular-nums;font-size:15px}
+.huntCount{display:flex;align-items:center;gap:5px;color:#ffdb69;white-space:nowrap;font-weight:650}
+.huntCount svg{width:19px}
+.huntClue{flex:1;text-align:center;color:#f6eaff;font-weight:550;font-size:15px}
+.huntKeys{bottom:13px;white-space:nowrap;gap:19px;padding:10px 20px;color:#e9ddff;font-size:14px}
+.huntTouch{display:none}
+.huntCurtain{position:absolute;inset:0;display:grid;place-items:center;background:#0d0528ac;backdrop-filter:blur(6px);touch-action:pan-y}
+.huntPanel{width:min(410px,94vw);max-height:94dvh;overflow:auto;padding:26px;text-align:center;background:radial-gradient(ellipse at 50% 5%,#562672,#211432 62%);border:1px solid #bd8cff70;border-radius:26px;box-shadow:0 24px 90px #0a041caa;touch-action:pan-y}
+.huntPanel h2{font-size:31px;margin:6px 0 10px}
+.huntPanel label{color:#ffd581;letter-spacing:2.5px}
+.huntPanel p{color:#d4cae7;line-height:1.5;margin:12px 0}
+.huntPanel>button:not(.close){width:100%;margin-top:12px}
+.huntPanel .huntInstructions{font-size:14px}
+.huntPanel .close{position:absolute;right:16px;top:16px}
+.huntPanel{position:relative}
+.huntMini{width:100%;background:#100d22;border-radius:13px}
+.huntPrize{font-size:88px;animation:huntPrize 1s cubic-bezier(.2,1.6,.45,1) both;filter:drop-shadow(0 0 22px #ffcd5077)}
+@keyframes huntPrize{from{scale:0;rotate:-60deg}}
+@media(pointer:coarse),(max-width:760px){
+ .huntKeys{display:none}
+ .huntTouch{display:flex;justify-content:space-between;width:min(520px,98%);gap:2px;bottom:max(7px,env(safe-area-inset-bottom));padding:7px;touch-action:none}
+ .huntTouch button{width:13%;height:48px;touch-action:none}
+ .huntTouch .KeyK{color:#6effe9}
+ .huntTouch .KeyJ{color:#ffdc6a}
+ .huntTouch .Space{background:#a447f3}
+ .huntTouch button:active,.huntTouch button[aria-pressed=true]{background:#7e3dc8}
+ .huntHud{gap:5px;padding:7px}
+ .huntHud time{display:none}
+ .huntClue{font-size:12px}
+ .huntPanel{padding:20px}
+}
+@media(max-height:450px){
+ .huntHud{top:1px}.huntKeys{bottom:1px}
+ .huntTouch{bottom:1px;padding:3px}.huntTouch button{height:36px}
+ .huntPanel .twins button{height:90px}.huntPanel .twins .kitty{height:52px}
+}
+.prizeStars{position:absolute;top:37%;left:50%;pointer-events:none}
+.prizeStars span{position:absolute;color:#ffdf6d;font-size:24px;animation:huntSpark 1.35s var(--lag) ease-out both}
+.prizeStars span:nth-child(3n){color:#72ffda}
+.prizeStars span:nth-child(3n+1){color:#ff89d3}
+@keyframes huntSpark{0%{transform:rotate(var(--a)) translateY(0) scale(.1)}65%{opacity:1}100%{transform:rotate(var(--a)) translateY(-175px) scale(1.4);opacity:0}}
+.huntActor[data-action="ball"]>div:after{content:"";position:absolute;inset:2px;border:2px solid transparent;border-top-color:white;border-right-color:#7affec;border-radius:50%}
+
+.huntClue span{display:block;color:#80f3de;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.huntAtlas{width:min(1020px,96vw);padding:18px 26px;scrollbar-width:thin}
+.huntAtlas h2{margin:2px 0;font-size:25px}
+.huntAtlas p{margin:5px 0 12px;font-size:14px}
+.huntMaps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.huntMaps.expanded{grid-template-columns:1fr}
+.huntSector{min-width:0;border-radius:15px;border:1px solid #ffffff20;padding:6px 10px;background:linear-gradient(125deg,#1c1635,#0d0c20)}
+.huntSector.current{border-color:var(--zone);box-shadow:inset 0 0 26px color-mix(in srgb,var(--zone) 12%,transparent)}
+.huntSector button{height:30px;font-size:14px;width:100%;padding:0 6px;border:0;background:none}
+.huntSector button:hover{background:#ffffff0b}
+.huntSector button svg{width:16px}
+.huntSector .sectorZoom{color:var(--zone);font-size:16px}
+.sectorZoom span:nth-child(2){color:#ffdf79;margin-left:auto;font-size:14px}
+.huntSector canvas{display:block;width:100%;height:clamp(143px,24vh,260px);cursor:zoom-in}
+.huntMaps.expanded canvas{height:clamp(235px,55vh,550px);cursor:zoom-out}
+.huntSector .sectorTravel{border-top:1px solid #ffffff15;border-radius:0;color:#ece2ff;font-size:13px}
+@media(max-width:690px){
+ .huntAtlas{padding:15px}
+ .huntMaps{grid-template-columns:1fr}
+ .huntMaps.expanded canvas{height:47vh}
+ .huntSector canvas{height:168px}
+ .huntAtlas>button.primary{position:sticky;bottom:0}
+ .huntClue span{font-size:10px;letter-spacing:.5px}
+ .huntHud{min-height:54px}
+}
+.huntKeys{gap:10px;padding:7px 12px}
+.huntKeys button{height:36px;padding:0 10px;gap:6px;font-size:14px;touch-action:none}
+.huntKeys button svg{width:16px}
+.huntKeys .KeyJ{color:#ffdb69}
+.huntKeys .KeyK{color:#7fffe0}
+.huntKeys button:active,.huntKeys button[aria-pressed=true]{background:#713adb}
+.huntMusic[aria-pressed=true]{color:#71f4d2;background:#4be6c21c}
+.huntMusic[aria-pressed=false]{color:#b3a7ca;position:relative}
+.huntMusic[aria-pressed=false] svg{opacity:.55}
+.huntHud .huntMusic[aria-pressed=false]:after{content:"";position:absolute;width:22px;height:2px;rotate:-45deg;background:currentColor}
+.huntMixer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 14px;padding:12px 0}
+.huntMixer span{grid-column:1/-1;text-align:left;color:#f6c6eb;font-size:14px}
+.huntMixer input{width:100%;padding:0;accent-color:#6cf1d5}
+@media(max-width:440px){.huntHud button{width:32px;height:34px}.huntHud{gap:4px}.huntCount{font-size:14px}.huntClue{font-size:11px}}

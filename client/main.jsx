@@ -7,6 +7,7 @@ import '@fontsource-variable/outfit'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
 import {CatMenu} from './Cats'
+import {GiftHunt} from './GiftHunt'
 import {Lounge} from './Lounge'
 import {Party,Dock,Kitty,Decorations} from './Party'
 import Player from './Player'
@@ -71,7 +72,7 @@ function App(){
  }
  const title=video.id==='dX3k_QDnzHE'?'M83 – Midnight City':'YouTube • '+video.id
  return <>
- <Decorations/><header><nav><strong><i><Radio/></i>Party<b>Wave</b></strong>
+ <Decorations/><header><nav><strong><i><Radio/></i>Party<b>Wave</b><GiftHunt cat={cat}/></strong>
  <button className="code" onClick={()=>copy(room)}> <span>Room code</span> {room} <Copy size={15}/></button>
  <button className="primary" onClick={()=>open('Invite friends')}><UserPlus/> Invite<span> friends</span></button>
  <button className="profile" aria-label="Profile and rooms" onClick={()=>open('Your profile')}><em>{(me?.name||name)[0]}</em><ChevronDown/></button>
@@ -107,6 +108,7 @@ function App(){
  {toast&&<output>{toast}</output>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

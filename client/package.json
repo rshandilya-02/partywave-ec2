@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node test.mjs"
+    "test": "node --test hunt.test.mjs && node test.mjs"
   },
   "keywords": [],
   "author": "",
