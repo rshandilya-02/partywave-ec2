@@ -1,4 +1,4 @@
-﻿# PartyWave
+# partywave-ec2# PartyWave
 
 Use Node 24. From the repository root install with `npm ci --prefix client` and `npm ci --prefix server`. Run these in separate terminals.
 
