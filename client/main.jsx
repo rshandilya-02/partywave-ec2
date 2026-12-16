@@ -1,4 +1,4 @@
-﻿import React,{useEffect,useState,useRef} from 'react'
+﻿import React,{useEffect,useLayoutEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {io} from 'socket.io-client'
 
@@ -51,7 +51,20 @@ function App(){
   socket.connect()
   window.onkeydown=e=>{if(e.key==='Escape'){open('');E(false)}}
  },[])
- useEffect(()=>{if(list.current)list.current.scrollTop=list.current.scrollHeight},[messages,tab])
+ useLayoutEffect(()=>{
+  const pane=list.current
+  if(tab){pane.scrollTop=0;return}
+  const follow=()=>{pane.scrollTop=pane.scrollHeight}
+  const observer=new ResizeObserver(follow)
+  observer.observe(pane)
+  observer.observe(pane.querySelector(".messageLog"))
+  follow()
+  return ()=>observer.disconnect()
+ },[tab])
+ // At the history limit, a new message can replace one of the same height.
+ useLayoutEffect(()=>{
+  if(!tab)list.current.scrollTop=list.current.scrollHeight
+ },[messages,tab])
  async function copy(value){try{await navigator.clipboard.writeText(value);notify('Copied to clipboard')}catch{open('Invite friends')}}
  function submit(e){
   e.preventDefault()
@@ -93,7 +106,9 @@ function App(){
  <div className="list" ref={list}>
  {tab?people.map((p,i)=><div className="person" key={p.id}><em>{p.name[0]}</em>{p.name}{p===me?' (you)':''}{i===0&&<Crown color="gold"/>}{p.voice&&<Mic/>}</div>):<>
  <div className="welcome"><div className="duo">{["ginger","midnight"].map(id=><button key={id} className="mascot" aria-label={"Choose tricks for "+id} disabled={!me} onClick={()=>{choose(id);openCats()}}><Kitty cat={id}/></button>)}</div><h2>Welcome to the party!</h2><p>Invite friends and start the fun.</p><button onClick={()=>open('Invite friends')}><Link2/>Share invite link</button></div>
- {messages.map((m,i)=><div className="message" key={i}><em>{m.name[0]}</em><div><b>{m.name}</b> <time>{new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time><div>{m.body}</div></div></div>)}</>}
+ <div className="messageLog" role="log" aria-label="Chat messages">
+ {messages.map((m,i)=><div className="message" key={i}><em>{m.name[0]}</em><div><b>{m.name}</b> <time>{new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time><div>{m.body}</div></div></div>)}
+ </div></>}
  </div>
  {!tab&&<form className="chat" onSubmit={e=>{e.preventDefault();if(me&&text.trim()){socket.emit('chat',text);B('');E(false)}}}>
  {picker&&<div className="picker">{emojis.map(x=><button type="button" key={x} onClick={()=>{B((text+x).slice(0,400));E(false)}}>{x}</button>)}</div>}
@@ -108,6 +123,7 @@ function App(){
  {toast&&<output>{toast}</output>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

@@ -45,11 +45,17 @@ h2{font-size:21px;letter-spacing:-.03em}
 .reactions button:not(.pop){font-size:27px;border:0;background:none;width:9%;padding:0}
 .reactions button:hover:not(.pop){scale:1.35;rotate:-12deg}
 .pop{background:linear-gradient(105deg,#873aff,#dc39cb);height:46px}
-aside{display:flex;flex-direction:column;position:relative}
+aside{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;contain:size}
+aside>.tabs,aside>.chat{flex:none}
+@media(min-width:931px){
+ html:not(.hunting) aside{position:sticky;top:12px;max-height:max(310px,calc(100dvh - 232px))}
+}
 .tabs{border-bottom:1px solid var(--line)}
 .tabs button{flex:1;height:66px;font-size:16px;border-radius:0}
 .tabs .selected{border-bottom:3px solid}
-.list{flex:1;height:0;overflow:auto;padding:20px;scrollbar-width:thin;overflow-wrap:anywhere}
+.list{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;overflow-anchor:none;padding:20px;scrollbar-width:thin;overflow-wrap:anywhere}
+.messageLog{display:flow-root}
+.message>div{min-width:0}
 .welcome{text-align:center;padding:24px 0}
 .welcome>div{font-size:56px;animation:dance 4s infinite}
 .welcome h2{margin-top:15px}
@@ -78,8 +84,9 @@ output{bottom:24px;left:50%;translate:-50%;background:#43285a;padding:12px 24px;
 @keyframes shine{to{opacity:.38}}
 @keyframes dance{45%{transform:rotate(9deg) scale(1.07)}65%{transform:rotate(-6deg)}}
 @keyframes rise{to{transform:translate(60px,-68vh) rotate(30deg);opacity:0}}
-@media(max-width:930px){.layout{grid-template-columns:100%}aside{height:460px}.heading{margin-top:22px}.code span{display:none}}
+@media(max-width:930px){.layout{grid-template-columns:100%}aside{height:clamp(300px,calc(100dvh - 24px),460px)}.heading{margin-top:22px}.code span{display:none}}
 @media(max-width:650px){nav{height:68px;gap:12px}strong{font-size:21px}i,em{width:34px;height:34px}nav .primary span,.profile svg,.code,.track i,.pop span{display:none}button{padding:0 10px;font-size:13px;height:37px}.heading{gap:7px;flex-wrap:wrap;margin-bottom:15px}h1{font-size:22px}.online{font-size:12px}.mic{gap:4px}.track{padding:14px;gap:4px}.track button{gap:3px}h2{font-size:16px}.reactions{padding:8px;margin-top:12px}.reactions button:not(.pop){font-size:21px;width:11%}.pop{height:38px}.play{width:58px;height:58px;padding-left:15px}small{top:10px;left:10px;font-size:9px}.layout{gap:14px}.welcome{padding:8px 0}}
 @media(max-width:400px){.online{display:none}.track button svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 
