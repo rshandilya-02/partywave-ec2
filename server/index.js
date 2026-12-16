@@ -57,7 +57,12 @@ io.on('connection',s=>{
   else roster()
  })
 })
-http.listen(process.env.PORT||3001,process.env.HOST||'127.0.0.1')
+const PORT = process.env.PORT || 3001;
+const HOST = process.env.HOST || '0.0.0.0';
+
+http.listen(PORT, HOST, () => {
+    console.log(`Server running on ${HOST}:${PORT}`);
+});
 
 
 
