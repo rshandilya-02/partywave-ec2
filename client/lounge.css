@@ -1,0 +1,52 @@
+﻿.heading .mic{margin-left:0}
+.lounge{position:relative;display:flex;margin-left:auto;align-items:center;border-radius:13px;border:1px solid #d3b2ff35;background:#27203e;color:#eadbff}
+.lounge>button{padding:0 11px;border:0;background:none;height:41px;gap:8px;font-size:14px}
+.lounge>button:last-of-type{border-left:1px solid var(--line);color:#d9c8ff}
+.lounge .listen svg{color:#66f8df}
+.lounge>button:hover,.lounge>button[aria-expanded=true]{background:#ba7bff20}
+.mixPanel{z-index:12;position:absolute;top:calc(100% + 12px);right:0;width:285px;background:linear-gradient(140deg,#352453,#19142c);border:1px solid #aa89fc55;box-shadow:0 16px 42px #0b0419ab;border-radius:20px;padding:20px}
+.mixPanel>div{display:flex;gap:12px;align-items:center;margin-top:12px}
+.mixPanel>div button{border-radius:50%;width:40px;height:40px;padding:0;background:#af47eb}
+.mixPanel input{flex:1;accent-color:#fa7bcd;padding:0;height:22px;cursor:pointer}
+.mixPanel time{display:block;text-align:right}
+.mixPanel h2{margin-top:5px}
+.mixPanel svg{width:19px}
+.partyBar,.quickEmotes{display:flex;align-items:center;justify-content:space-between;margin-top:14px;border-radius:18px;padding:10px 14px;background:linear-gradient(110deg,#251833,#19152e);border:1px solid #ffffff1c;gap:4px}
+.partyBar button,.quickEmotes button{position:relative;flex:1;height:48px;background:none;border:0;padding:0;font-size:27px}
+.partyBar button:hover,.quickEmotes button:hover,.partyBar button[aria-expanded=true]{background:#b887fc24;transform:translateY(-2px)}
+.partyBar .kitty{height:40px}
+.partyBar .moreButton{background:linear-gradient(125deg,#d449a3,#7c45ef);box-shadow:0 3px 14px #ab32984a}
+.partyBar svg:not(.kitty){width:23px;height:23px}
+.barLine{height:25px;width:1px;margin-inline:5px;background:#ffffff24}
+.quickEmotes{margin-top:6px;padding-block:4px}
+.tip:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);left:50%;translate:-50%;color:#fff;background:#392959;box-shadow:0 4px 10px #09041577;border:1px solid #cda1ff35;border-radius:9px;padding:7px 11px;white-space:nowrap;font-size:13px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s;z-index:9}
+.tip:first-child:after{left:0;translate:0}
+.tip:last-child:after,.moreButton:after{left:auto;right:0;translate:0}
+.tip:hover:after,.tip:focus-visible:after{opacity:1;visibility:visible}
+.showMenu .showTabs button{padding:0 4px;font-size:14px;white-space:nowrap}
+@media(max-width:830px){
+ .listen span{display:none}
+ .lounge>button{height:36px;padding:0 9px}
+ .heading{gap:10px}
+}
+@media(max-width:640px){
+ .heading .online{display:none}
+ .heading h1{font-size:clamp(16px,4.6vw,23px)}
+ .heading .mic{padding:0 8px;font-size:12px}
+ .heading{gap:6px}
+ .partyBar,.quickEmotes{padding:6px 5px;gap:1px}
+ .partyBar button{font-size:clamp(17px,5.2vw,25px);height:42px}
+ .barLine{display:none}
+ .partyBar .kitty{height:29px}
+ .partyBar svg:not(.kitty){width:18px;height:18px}
+ .heading{position:relative}
+ .heading .lounge{position:static}
+ .mixPanel{left:50%;right:auto;translate:-50%;width:min(285px,88vw)}
+ .showMenu .showTabs button{font-size:12px}
+ .tip:after{display:none}
+}
+@media(max-width:374px){
+ .heading .mic{font-size:0;gap:0}
+
+}
+

@@ -1,0 +1,47 @@
+﻿.soundSwitch[aria-pressed=true] svg{color:#6fffd6}
+.encore{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden;animation:fadeShow 6s both}
+@keyframes fadeShow{0%,100%{opacity:0}7%,89%{opacity:1}}
+.hugPair{--cat:clamp(96px,19vmin,180px);position:absolute;bottom:14%;left:50%;translate:-50%;display:flex;filter:drop-shadow(0 5px 12px #44134680)}
+.friend{width:var(--cat);height:var(--cat);--side:-1;animation:embrace 6s both}
+.friend:nth-child(2){--side:1}
+.friend .kitty{animation:skipHug .42s 4 alternate ease-in-out}
+.hugPair strong{position:absolute;left:50%;bottom:109%;translate:-50%;white-space:nowrap;font-size:clamp(19px,3.4vmin,34px);color:#521642;background:#fff4df;padding:9px 20px;border-radius:25px 25px 25px 3px;animation:hugReveal 6s both}
+.hugHeart{position:absolute;left:50%;bottom:7%;translate:-50%;font-size:calc(var(--cat)*.42);animation:hugReveal 6s both}
+.cuddle>span{position:absolute;bottom:23%;left:49%;font-size:clamp(22px,4vmin,52px);color:#ff69c0;text-shadow:0 0 12px #fe3695;animation:hugSpark 2.1s var(--lag) both}
+.cuddle>span:nth-child(3n){color:#ffe074}
+@keyframes hugSpark{0%{opacity:0;transform:scale(0)}25%,70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(45deg);opacity:0}}
+@keyframes embrace{
+ 0%,100%{transform:translateX(calc(65vw * var(--side)))}
+ 26%,84%{transform:translateX(calc(-14% * var(--side))) rotate(calc(-12deg * var(--side)))}
+ 32%,65%{transform:translateX(calc(-10% * var(--side))) rotate(calc(-7deg * var(--side)))}
+}
+@keyframes skipHug{to{transform:translateY(-24%)}}
+@keyframes hugReveal{0%,26%,90%,100%{scale:0}32%,54%,72%{scale:1.13}42%,63%,84%{scale:1}}
+.water{position:absolute;bottom:-3vh;left:-20%;width:140%;height:16vh;background:linear-gradient(#66faffb5,#3259e789);border-radius:50% 50% 0 0;box-shadow:0 -4px 20px #54fff377;animation:tide 1.4s ease-in-out alternate infinite}
+@keyframes tide{to{translate:6% 2vh;rotate:2deg}}
+.flock{position:absolute;bottom:9vh;display:flex;align-items:end;flex-direction:row-reverse;animation:swim 6s linear both}
+.swimmer{position:relative;width:clamp(52px,10vw,115px);animation:bobDuck .45s var(--lag) infinite alternate ease-in-out}
+.swimmer:first-child{width:clamp(76px,14vw,168px)}
+.swimmer:last-child{animation:duckLeap 1.4s infinite}
+.swimmer span{position:absolute;left:65%;top:-12%;font-size:32px;color:#fff578;animation:singDuck .9s var(--lag) infinite}
+.duck{width:100%;filter:drop-shadow(0 4px 5px #0403287a)}
+.wing{transform-origin:60px 70px;animation:flap .3s alternate infinite}
+.suds{position:absolute;bottom:0;aspect-ratio:1;border:1px solid #fff9;border-radius:50%;box-shadow:inset 3px 3px 7px #96faffaa,inset -4px -4px 7px #e784ff66;animation:suds 1.8s var(--lag) both}
+@keyframes swim{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+@keyframes bobDuck{to{transform:translateY(-15%) rotate(7deg)}}
+@keyframes duckLeap{50%{transform:translateY(-100%) rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes flap{to{transform:rotate(42deg)}}
+@keyframes singDuck{to{translate:20px -45px;opacity:0;rotate:32deg}}
+@keyframes suds{0%{scale:0}75%{opacity:1}100%{translate:3vw -48vh;opacity:0;scale:1.4}}
+.sunnyDay{background:linear-gradient(transparent 65%,#ffac743d)}
+.rainbowArc{position:absolute;width:min(86vw,108vh);bottom:8%;left:50%;translate:-50%;filter:drop-shadow(0 0 10px #ffc8f985)}
+.rainbowArc path{stroke-dasharray:1;animation:paintSky 1.85s .68s both}
+@keyframes paintSky{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.smilingSun{position:absolute;width:clamp(85px,19vmin,185px);left:50%;translate:-50%;bottom:12%;animation:sunrise 6s both;filter:drop-shadow(0 0 16px #ffb521bb)}
+.smilingSun:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(#ffc528 0 9deg,transparent 9deg 24deg);border-radius:50%;animation:spin 10s linear infinite;z-index:-1}
+.smilingSun svg{display:block;width:100%}
+@keyframes sunrise{0%,13%,100%{scale:0}44%,79%{scale:1;translate:-50% min(-5vw,-6vh)}60%{scale:1.09;rotate:9deg}}
+.puff{position:absolute;font-size:clamp(72px,15vmin,150px);left:50%;bottom:3%;translate:-50%;animation:clearSky 6s both}
+@keyframes clearSky{0%{transform:translateY(24vh)}11%{transform:translateX(calc(var(--side)*25%))}46%,88%{transform:translateX(calc(var(--side)*min(42vw,53vh)))}100%{transform:translateX(calc(var(--side)*70vw))}}
+.bloom{position:absolute;bottom:-3px;font-size:clamp(24px,5vw,76px);transform-origin:bottom;animation:sprout .6s cubic-bezier(.2,1.7,.45,1) both}
+@keyframes sprout{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(7deg)}}

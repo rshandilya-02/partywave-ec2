@@ -1,0 +1,86 @@
+﻿.encore{--ease:cubic-bezier(.2,.85,.32,1.3)}
+.glitter,.glitter span,.numbers,.numbers>*{position:absolute;top:50%;left:50%}
+.glitter span{font-size:clamp(16px,3vmin,32px);animation:festBurst 1.6s var(--cue) ease-out both;text-shadow:0 0 12px currentColor}
+@keyframes festBurst{0%{opacity:0;transform:scale(0)}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(160deg);opacity:0}}
+.finale{--cue:2.55s;background:radial-gradient(#451f7c77,transparent 65%)}
+.numbers{top:44%;filter:drop-shadow(0 6px 12px #3d1155)}
+.numbers>span,.numbers strong{translate:-50% -50%;animation:tickNumber .85s both;font-size:25vmin;font-weight:900;text-shadow:0 6px #ff328f,0 0 28px #ffa12b}
+.numbers strong{font-size:12vmin;white-space:nowrap;animation:cheers 3s 2.55s both;color:#fff5a0}
+@keyframes tickNumber{0%{scale:1.7;opacity:0}25%,70%{scale:1;opacity:1}100%{scale:.35;opacity:0}}
+@keyframes cheers{0%,100%{scale:0}12%,66%{scale:1.1;rotate:-6deg}30%,82%{scale:1;rotate:3deg}}
+.rink{position:absolute;inset:86% 0 0;background:linear-gradient(170deg,#dffcffb8,#7577ff59);border-top:3px solid #c2faff;border-radius:50% 50% 0 0}
+.skater{position:absolute;width:clamp(82px,17vmin,165px);bottom:11%;animation:iceSlide 6s both;transform-origin:50% 94%}
+.skater svg{width:100%;filter:drop-shadow(0 10px 8px #282c7977)}
+.daze{position:absolute;top:-30%;left:0;text-align:center;width:100%;color:gold;font-size:3vmin;animation:starsOut 6s both}
+@keyframes iceSlide{0%{left:-25%;rotate:-18deg}36%{left:69%;rotate:18deg}44%{left:67%;rotate:98deg}51%,67%{left:59%;rotate:83deg}78%{left:60%;rotate:0deg}100%{left:-34%;rotate:-15deg}}
+@keyframes starsOut{0%,43%,74%,100%{scale:0}49%,65%{scale:1.3;rotate:-12deg}}
+.seaFriend{position:absolute;bottom:8%;width:clamp(145px,32vmin,310px);left:50%;translate:-50%;animation:surface 6s both}
+.seaFriend svg{width:100%;animation:floatSea .85s ease-in-out alternate infinite}
+.spray{position:absolute;left:34%;top:9%;animation:waterX 1.65s var(--lag) both linear}
+.spray span{display:block;font-size:clamp(17px,3vmin,33px);animation:waterY 1.65s var(--lag) both}
+@keyframes surface{0%,100%{transform:translateY(42vh)}15%,82%{transform:none}}
+@keyframes floatSea{to{translate:0 7%;rotate:-4deg}}
+@keyframes waterX{from{translate:0}to{translate:var(--dx)}}
+@keyframes waterY{0%{opacity:0;translate:0;animation-timing-function:ease-out}8%{opacity:1}46%{translate:0 var(--rise);animation-timing-function:ease-in}100%{translate:0 20vh;opacity:0}}
+.lanternSky,.moonlit{background:linear-gradient(#18154c77,transparent 70%,#bd46772b)}
+.lantern{position:absolute;bottom:-110px;aspect-ratio:.8;border-radius:39% 39% 35% 35%;background:repeating-linear-gradient(90deg,transparent 0 18%,#a8331838 18% 20%),radial-gradient(ellipse at 50% 80%,#fff6aa,#ff8934 45%,#d32864 88%);box-shadow:0 0 24px #ff8d429c;animation:riseWish 4.4s linear both;display:grid;place-items:center;color:#fff6af;font-size:24px}
+.lantern:after{content:'';position:absolute;bottom:-4%;width:46%;height:10%;background:#813054;border-block:2px solid gold}
+.wish{position:absolute;top:35%;left:50%;translate:-50%;white-space:nowrap;font-size:clamp(26px,6vmin,68px);font-weight:750;text-shadow:0 3px 4px #40123e,0 0 24px orange;animation:cheers 4.5s 1s both}
+@keyframes riseWish{to{transform:translate(var(--drift),calc(-115vh - 120px)) rotate(-12deg) scale(.6)}}
+.pizzaRun{--pet:clamp(80px,16vmin,160px)}
+.thief,.detective,.pizzaSlice{position:absolute;bottom:10vh;left:50%;width:var(--pet);height:var(--pet);translate:-50%}
+.thief{animation:steal 6s both}
+.detective{animation:chase 6s both}
+.pizzaSlice{z-index:1;font-size:calc(var(--pet)*.54);text-align:center;line-height:1;height:auto;animation:loot 6s both}
+.pizzaRun .kitty{animation:trot .22s alternate infinite}
+.pizzaRun div>span{position:absolute;top:-40%;left:10%;background:#fff5ce;color:#431337;font-weight:800;padding:5px 14px;border-radius:15px 15px 15px 0;animation:popWord 1.1s 2s both}
+.detective span{animation-delay:2.6s}
+@keyframes trot{to{transform:translateY(-10%) rotate(6deg)}}
+@keyframes steal{0%{left:-25%}31%,49%{left:50%}75%{left:80%}100%{left:130%}}
+@keyframes loot{0%{scale:0}16%,31%{scale:1}40%,49%{left:50%;translate:-50% -50%}75%{left:80%}100%{left:130%;translate:-50% -50%}}
+@keyframes chase{0%,23%{left:-25%}45%,54%{left:22%}77%{left:60%}100%{left:115%}}
+.swing{position:absolute;top:0;left:50%;height:51vh;border-left:3px solid #ffdf94;transform-origin:top;animation:lullaby 6s ease-in-out both}
+.crescent{position:absolute;width:min(40vw,30vh);aspect-ratio:1;bottom:0;translate:-50% 45%;border-radius:50%;box-shadow:inset 1vmin -6vmin #ffe185;filter:drop-shadow(0 0 12px #ffdd5255)}
+.crescent .kitty{position:absolute;height:68%;bottom:15%;left:17%}
+.meteor{position:absolute;top:-6%;width:12vw;height:3px;background:linear-gradient(90deg,white,transparent);box-shadow:-3px 0 10px #ffd776;rotate:-35deg;animation:streak 1.6s linear both}
+@keyframes streak{to{translate:-85vw 60vw;opacity:0}}
+@keyframes lullaby{0%,100%{translate:0 -80vh}14%,60%{rotate:-21deg;translate:0}37%,83%{rotate:21deg;translate:0}}
+.trackLine{position:absolute;bottom:8vh;width:100%;height:9px;background:repeating-linear-gradient(90deg,#b687db 0 12px,transparent 12px 20px);border-block:3px solid #ffe096}
+.carriages{display:flex;flex-direction:row-reverse;position:absolute;bottom:calc(8vh + 17px);animation:swim 6s linear both}
+.coach{position:relative;width:clamp(78px,14vw,155px);margin:0 3px;text-align:center}
+.passenger{height:clamp(61px,10vw,108px);font-size:clamp(48px,8vw,84px);line-height:1.2;animation:trot .28s infinite alternate}
+.coachPaint{position:relative;background:var(--paint);margin-top:-18%;border:3px solid #fff9d0;border-radius:10px 10px 18px 18px;color:#fff9d0;font-size:30px;text-shadow:0 2px 4px #702449}
+.coachPaint:before,.coachPaint:after{content:'';position:absolute;bottom:-16px;left:10%;height:21px;aspect-ratio:1;border-radius:50%;background:linear-gradient(45deg,#321449 42%,#ffcd75 42% 58%,#321449 58%);border:2px solid #ffc375;animation:spin .8s linear infinite}
+.coachPaint:after{left:auto;right:10%}
+.chimney{position:absolute;right:-6%;bottom:16px;height:50px;width:18px;background:#ff4170}
+.chimney span{position:absolute;top:-34px;font-size:32px;animation:heartSmoke 1.45s both}
+@keyframes heartSmoke{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translate(-18vw,-24vh) scale(2)}}
+.snowScene{--ball:min(60vw,44vh)}
+.globe,.plinth{position:absolute;left:50%;translate:-50%;bottom:15%}
+.globe{width:var(--ball);aspect-ratio:1;border:3px solid #c3fcff;border-radius:50%;background:radial-gradient(ellipse at 28% 16%,#fffc,transparent 12%),linear-gradient(#192650db,#62cafbc9);box-shadow:inset 0 0 36px #c3f9ff,0 0 25px #90edff88;overflow:hidden;transform-origin:bottom;animation:shakeSnow 6s both}
+.village{position:absolute;bottom:10%;width:100%;text-align:center;font-size:calc(var(--ball)*.23)}
+.snowFloor{position:absolute;bottom:-6%;height:23%;width:100%;background:white;border-radius:50%}
+.globe span{position:absolute;top:-9%;animation:flurry linear infinite}
+.plinth{width:calc(var(--ball)*.72);bottom:12%;background:linear-gradient(120deg,#ad396e,#ff636a);border:3px solid #ffc276;border-radius:12px;text-align:center;padding:1vh 0}
+@keyframes shakeSnow{0%,100%{scale:0}14%,31%,44%,80%{scale:1;rotate:0deg}21%,38%{rotate:-11deg}26%,41%{rotate:10deg}}
+@keyframes flurry{to{transform:translate(18px,var(--ball)) rotate(280deg)}}
+.mailDrop{--cue:2s}
+.envelope{position:absolute;bottom:18%;left:50%;translate:-50%;width:min(62vw,340px);aspect-ratio:1.6;background:#cc5084;border-radius:14px;animation:deliver 6s both}
+.pocket,.flap{position:absolute;inset:0;border-radius:14px}
+.pocket{background:linear-gradient(30deg,#f399bb 44%,#ffbada 45%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{background:#ffdfec;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;animation:unfold 6s both}
+.seal{position:absolute;top:50%;left:50%;translate:-50% -50%;font-size:38px;color:#eb2264}
+.letter{position:absolute;inset:4%;border-radius:9px;display:grid;place-content:center;color:#552243;background:#fffae6;font-size:clamp(18px,4vmin,31px);font-weight:700;text-align:center;animation:readNote 6s both}
+.letter span{color:#ff3674}
+@keyframes deliver{0%,100%{transform:translateY(58vh) rotate(30deg)}18%,84%{transform:none}}
+@keyframes unfold{20%,86%{transform:rotateX(0);z-index:1}31%,80%{transform:rotateX(180deg);z-index:0}}
+@keyframes readNote{31%,80%{translate:0}43%,72%{translate:0 -81%}}
+.cakeStack{position:absolute;bottom:12%;left:50%;translate:-50%;width:min(55vw,39vh);--cue:3.55s}
+.cakeLayer{width:calc(100% - var(--tier)*18%);margin:auto;position:relative;aspect-ratio:4;background:repeating-linear-gradient(#ff8fb7 0 34%,#ffcf94 34% 65%,#fa80ad 65% 100%);border-radius:15px 15px 8px 8px;text-align:center;animation:layerDrop .65s calc(var(--tier)*.45s) var(--ease) both;color:#fd3881}
+.cakeLayer>div{border-radius:14px;background:#fff6cb;font-size:min(3vw,2.4vh)}
+.cakeStack{display:flex;flex-direction:column-reverse}
+.candles{position:absolute;width:60%;bottom:100%;left:20%;display:flex;justify-content:space-around;animation:layerDrop .65s 1.45s both}
+.candles>div{position:relative;width:7%;aspect-ratio:.25;background:repeating-linear-gradient(45deg,white 0 4px,var(--wax) 4px 10px)}
+.candles>div:before{content:'';position:absolute;bottom:104%;width:140%;left:-20%;aspect-ratio:.7;border-radius:90% 10% 50% 50%;background:#ffed78;box-shadow:0 0 16px orange;animation:blow .3s var(--lag) forwards}
+@keyframes layerDrop{from{opacity:0;transform:translateY(-65vh)}to{opacity:1;transform:none}}
+@keyframes blow{to{translate:26px -14px;opacity:0;rotate:55deg}}

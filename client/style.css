@@ -1,0 +1,85 @@
+﻿*{box-sizing:border-box}
+:root{color:#faf7ff;font:16px 'Outfit Variable',sans-serif;--line:#ffffff19;--pink:#ff62b3;--card:#1b162e}
+body{min-height:100vh;background:radial-gradient(ellipse at 10% 28%,#41206d66,transparent 50%),radial-gradient(ellipse at 95% 78%,#70175538,transparent 50%)}
+header{background:#100d20dc;border-bottom:1px solid var(--line)}
+nav,main{width:min(92%,1320px);margin:auto}
+nav,strong,button,i,em,.heading,.track,.reactions,.tabs,.chat,.person,footer,small{display:flex;align-items:center}
+nav{height:80px;gap:18px}
+strong,h1,h2{font-family:'Space Grotesk Variable',sans-serif;margin:0;letter-spacing:-.045em}
+strong{margin-right:auto;font-size:27px}
+strong b,label,.selected{color:var(--pink)}
+i,em{justify-content:center;width:41px;height:41px;border-radius:13px;background:linear-gradient(135deg,#ff458f,#943dff);margin-right:10px;flex-shrink:0}
+strong i{transform:rotate(-9deg);box-shadow:0 0 24px #ed39803b}
+strong svg{width:29px;height:29px}
+button,input{font:inherit;color:inherit;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:0 16px;height:43px;min-width:0}
+button{cursor:pointer;justify-content:center;gap:9px;font-size:15px;font-weight:550;transition:.2s}
+button:hover{background-color:#ffffff19;filter:brightness(1.17);transform:translateY(-2px)}
+button:disabled{cursor:default;opacity:.65}
+button svg,.person svg{width:19px}
+.primary,.pop{background:linear-gradient(110deg,#fa398e,#ab42f7);box-shadow:0 5px 23px #ed268a22;border:none;font-weight:650}
+nav .primary span{margin-left:-5px}
+.code{letter-spacing:2px;font-weight:700}
+.code span,p,time,.profile,.tabs button:not(.selected){color:#ada6c3;letter-spacing:0;font-weight:400}
+.profile,.online,.tabs button,.chat button:not(.primary),.close,.picker button{border:0;background:none;padding:0}
+em{background:linear-gradient(145deg,#84efff,#aa82ff);color:#20123b;font-style:normal;border-radius:50%;font-weight:750;margin:0;text-transform:uppercase}
+.heading{gap:18px;margin:34px 0 22px}
+h1{font-size:clamp(26px,3vw,40px)}
+h1 span{font-size:.86em;display:inline-block;animation:dance 3s infinite}
+.online,.active,small{color:#5df5cc}
+u{background:currentColor;height:7px;width:7px;border-radius:50%;box-shadow:0 0 10px}
+.mic,.track button,.pop{margin-left:auto}
+.layout{display:grid;grid-template-columns:minmax(0,2.42fr) minmax(310px,1fr);gap:24px;padding-bottom:32px}
+article,aside,.reactions{background:var(--card);border:1px solid #ffffff1c;border-radius:21px;overflow:hidden}
+.screen{aspect-ratio:16/9;position:relative;background:#090815}
+.embed,.embed iframe,.error,.play,small{position:absolute}
+.embed,.error{inset:0}
+.error{display:grid;place-content:center;padding:20px;background:#171028}
+small{top:20px;left:20px;background:#100b24cc;border-radius:20px;padding:8px 13px;gap:8px;font-size:11px;font-weight:700;letter-spacing:1px}
+.play{top:50%;left:50%;translate:-50% -50%;border:2px solid #ffffffac;width:82px;height:82px;background:#ffffff35;backdrop-filter:blur(12px);border-radius:50%;padding-left:22px;box-shadow:0 0 0 9px #ffffff20,0 10px 44px #65084980}
+.play:hover{scale:1.09}
+.track{padding:20px 23px;gap:14px}
+.track i{background:#ff409c22;color:var(--pink);margin:0;width:46px;height:46px}
+label{font-size:11px;font-weight:700;letter-spacing:1.7px}
+h2{font-size:21px;letter-spacing:-.03em}
+.reactions{margin-top:18px;padding:14px 18px;gap:1%}
+.reactions button:not(.pop){font-size:27px;border:0;background:none;width:9%;padding:0}
+.reactions button:hover:not(.pop){scale:1.35;rotate:-12deg}
+.pop{background:linear-gradient(105deg,#873aff,#dc39cb);height:46px}
+aside{display:flex;flex-direction:column;position:relative}
+.tabs{border-bottom:1px solid var(--line)}
+.tabs button{flex:1;height:66px;font-size:16px;border-radius:0}
+.tabs .selected{border-bottom:3px solid}
+.list{flex:1;height:0;overflow:auto;padding:20px;scrollbar-width:thin;overflow-wrap:anywhere}
+.welcome{text-align:center;padding:24px 0}
+.welcome>div{font-size:56px;animation:dance 4s infinite}
+.welcome h2{margin-top:15px}
+p{margin:6px 0 20px}
+.welcome button:not(.mascot){margin:auto;background:#b177ff15;color:#ce9dff;border-color:#bb78ff44}
+.message,.person{display:flex;gap:12px;margin:16px 0;line-height:1.5}
+.message em,.person em{width:34px;height:34px}
+.message b{color:#eb9bff}
+time{font-size:12px;margin-left:6px}
+.chat{margin:16px;padding:7px;gap:12px;background:#100d20;border-radius:15px;border:1px solid var(--line)}
+.chat input{flex:1;background:none;border:none;outline:none;padding:6px}
+.chat:focus-within{border-color:#c27cff}
+.chat button.primary{width:40px;height:40px;padding:0}
+.chat button:not(.primary){color:#ada6c3}
+.picker{position:absolute;bottom:80px;left:10px;right:10px;display:flex;justify-content:space-evenly;background:#332648;border-radius:12px}
+.picker button{font-size:22px}
+.shade,output,.float{position:fixed;z-index:3}
+.shade{inset:0;background:#070417bb;display:grid;place-items:center}
+.shade article{width:min(400px,94vw);padding:28px}
+.shade input,.shade .primary{width:100%;margin-top:16px}
+.close{float:right;height:25px}
+footer{margin-top:22px;justify-content:space-around}
+output{bottom:24px;left:50%;translate:-50%;background:#43285a;padding:12px 24px;border-radius:14px}
+.float{bottom:10%;font-size:52px;pointer-events:none;animation:rise 2.3s forwards}
+.spark{animation:shine 2s infinite alternate}
+@keyframes shine{to{opacity:.38}}
+@keyframes dance{45%{transform:rotate(9deg) scale(1.07)}65%{transform:rotate(-6deg)}}
+@keyframes rise{to{transform:translate(60px,-68vh) rotate(30deg);opacity:0}}
+@media(max-width:930px){.layout{grid-template-columns:100%}aside{height:460px}.heading{margin-top:22px}.code span{display:none}}
+@media(max-width:650px){nav{height:68px;gap:12px}strong{font-size:21px}i,em{width:34px;height:34px}nav .primary span,.profile svg,.code,.track i,.pop span{display:none}button{padding:0 10px;font-size:13px;height:37px}.heading{gap:7px;flex-wrap:wrap;margin-bottom:15px}h1{font-size:22px}.online{font-size:12px}.mic{gap:4px}.track{padding:14px;gap:4px}.track button{gap:3px}h2{font-size:16px}.reactions{padding:8px;margin-top:12px}.reactions button:not(.pop){font-size:21px;width:11%}.pop{height:38px}.play{width:58px;height:58px;padding-left:15px}small{top:10px;left:10px;font-size:9px}.layout{gap:14px}.welcome{padding:8px 0}}
+@media(max-width:400px){.online{display:none}.track button svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+

@@ -1,0 +1,96 @@
+﻿.encore .aerostat,.encore .wheelFrame,.encore .subVoyage,.encore .flyTeam,.encore .sealAct,.encore .kickflip{filter:drop-shadow(0 5px 10px #12092877)}
+.aerostat{position:relative;width:100%;aspect-ratio:4/5;animation:basketSway 1.5s ease-in-out alternate infinite;transform-origin:50% 30%}
+.aerostat>svg,.sealAct svg,.subVoyage>svg,.wheelFrame>svg{width:100%;display:block}
+.burner{transform-box:fill-box;transform-origin:bottom;animation:burner .2s ease-in-out infinite alternate}
+.pilot{position:absolute;display:grid;place-items:center;left:30%;width:40%;height:32%;bottom:8%;font-size:calc(var(--w)*.33);line-height:1}
+.pilot .kitty,.gondola .kitty,.porthole .kitty{width:100%;height:100%}
+.basket{position:absolute;bottom:0;left:31%;width:38%;height:13%;border-radius:0 0 30% 30%;border:2px solid #ffda79;background:repeating-linear-gradient(40deg,#c06543 0 4px,#8e422e 4px 7px);text-align:center;font-size:calc(var(--w)*.13);line-height:1;color:#ffe691}
+@keyframes burner{to{scale:.7 .35}}
+@keyframes basketSway{from{rotate:-6deg}to{rotate:6deg}}
+.dawnRally{background:linear-gradient(transparent 30%,#ffa85877 85%,#f47ca899)}
+.hills{position:absolute;inset:auto -10% -10% -10%;height:24%;background:#743daeaa;border-radius:45% 60% 0 0;rotate:-6deg}
+.nearHill{background:#331858db;rotate:6deg;bottom:-14%}
+.skyCrew{position:absolute;width:var(--w);translate:-50%;animation:rallyRise 5s both}
+@keyframes rallyRise{
+ 0%{bottom:-45vh;transform:translateX(-6vw)}
+ 38%{bottom:23vh;transform:translateX(0)}
+ 60%{bottom:33vh;transform:translateX(-3vw)}
+ 100%{bottom:110vh;transform:translateX(8vw)}
+}
+.mailPilot{--w:24vmin;position:absolute;width:var(--w);top:6%;margin-left:-12vmin;animation:mailAcross 10s linear both}
+@keyframes mailAcross{from{left:-28%}to{left:160%}}
+.parcelDrop{position:absolute;width:min(12vw,11vh);top:31%;translate:-50%;text-align:center;animation:floatGift 4.1s both}
+.parcelDrop svg{display:block;width:100%}
+.parcelDrop span{display:block;font-size:min(6vw,6vh);margin-top:-16%}
+@keyframes floatGift{0%{scale:0;opacity:0}10%{scale:1;opacity:1}31%{rotate:18deg;translate:-15% 11vh}65%{rotate:-18deg;translate:-85% 33vh}100%{translate:-50% 76vh;opacity:0}}
+
+.coaster>svg,.skywriting>svg{position:absolute;width:100%;bottom:-1%;overflow:visible;filter:drop-shadow(0 4px 5px #18073488)}
+.coaster>svg{width:max(100%,790px);left:50%;translate:-50%}
+@media(max-aspect-ratio:1/1){.coaster>svg{width:145%;bottom:6%}}
+.carnival{background:radial-gradient(ellipse at 50% 90%,#cc308c65,transparent 65%)}
+.wheelFrame{--diam:min(67vh,73vw);position:absolute;width:var(--diam);aspect-ratio:1;left:50%;bottom:7%;translate:-50%;animation:rideIn 10s both}
+.spinWheel{position:absolute;inset:0;animation:spin 12.34s linear infinite}
+.spoke{position:absolute;bottom:50%;left:50%;height:45.5%;width:3px;background:#ffed99;transform-origin:center bottom}
+.upright{position:absolute;top:0;left:50%;width:calc(var(--diam)*.215);aspect-ratio:1;translate:-50% -50%;transform:rotate(var(--undo))}
+.gondola{position:absolute;inset:0;text-align:center;line-height:1;font-size:calc(var(--diam)*.175);animation:spin 12.34s linear infinite reverse}
+.gondola:after{content:'♥';position:absolute;bottom:-4%;left:0;width:100%;height:35%;background:var(--shade);border-radius:0 0 30px 30px;border:2px solid #fff1ce;font-size:calc(var(--diam)*.055)}
+.hub{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#ff4e91;border:4px dotted #ffe887;border-radius:50%;padding:3%;line-height:1;color:#ffe788;font-size:calc(var(--diam)*.12);box-shadow:0 0 20px #ee2477}
+@keyframes rideIn{0%,100%{transform:translateY(100vh)}17%,82%{transform:none}}
+
+.coralSea{background:linear-gradient(transparent 25%,#09b2d380,#113596aa)}
+.subVoyage{--sub:min(62vw,52vh);width:var(--sub);position:absolute;top:45%;animation:diveBy 6s both}
+.porthole{display:grid;place-items:center;position:absolute;top:39%;width:20%;aspect-ratio:1;overflow:hidden;border-radius:50%;border:calc(var(--sub)*.013) solid #fff1c5;box-shadow:0 0 0 3px #ae6451;background:#255376;font-size:calc(var(--sub)*.14);line-height:1}
+.propeller{position:absolute;left:-3%;top:44%;font-size:calc(var(--sub)*.16);line-height:1;animation:spin .34s linear infinite}
+.reefFish{position:absolute;font-size:clamp(28px,6vmin,74px);animation:shoal 3.8s linear both}
+@keyframes diveBy{0%{left:-70%;rotate:14deg}32%{left:16%;translate:0 7vh;rotate:-6deg}58%{left:35%;translate:0 -11vh;rotate:5deg}100%{left:115%;translate:0 5vh}}
+@keyframes shoal{from{left:110%}to{left:-16%}}
+
+.parkRamp{position:absolute;bottom:0;inset-inline:0;height:32%;background:linear-gradient(#ff82dc,#6445cf 43%,#260e41bb);clip-path:polygon(0 90%,20% 80%,35% 28%,35% 100%,65% 100%,65% 28%,80% 80%,100% 90%,100% 100%,0 100%)}
+.kickflip{width:clamp(80px,16vmin,168px);aspect-ratio:1;position:absolute;translate:-50%;animation:kickRide 6s linear both}
+.kickflip .kitty{width:100%;animation:ollie 6s both}
+.board{position:absolute;bottom:0;width:125%;left:-12%;height:14%;background:#55efdf;border-radius:0 0 40px 40px;color:#351548;text-align:center;font-size:1.8vmin;animation:flipBoard 6s both}
+.board:before,.board:after{content:'';width:12%;aspect-ratio:1;position:absolute;top:70%;left:12%;border-radius:50%;background:#30173c;border:3px solid #ff6da6}
+.board:after{left:auto;right:12%}
+.tenPoints{position:absolute;top:27%;left:50%;translate:-50%;font-size:9vmin;color:#fff2a2;font-weight:900;text-shadow:0 4px #ff3d8a,0 0 18px #ff4999;animation:cheers 1.65s 3.92s both}
+@keyframes kickRide{0%{left:-25%;bottom:6%}22%{left:20%;bottom:9%;rotate:-10deg}34%{left:35%;bottom:25%;rotate:-23deg;animation-timing-function:ease-out}50%{bottom:53%;left:50%;rotate:0deg;animation-timing-function:ease-in}66%{left:65%;bottom:25%;rotate:23deg}78%{left:80%;bottom:9%;rotate:10deg}100%{left:126%;bottom:6%}}
+@keyframes ollie{34%,66%{translate:0}50%{translate:0 -34%;rotate:-13deg}}
+@keyframes flipBoard{34%{transform:rotateX(0deg)}66%,100%{transform:rotateX(1080deg)}}
+
+.winterRun{background:linear-gradient(#1a125d77,transparent)}
+.winterMoon{position:absolute;right:14%;top:15%;width:25vmin;aspect-ratio:1;border-radius:50%;background:#fff4c6;box-shadow:0 0 54px #ffee98cc}
+.powder{position:absolute;top:-28px;animation:winterFall 4.2s linear infinite}
+@keyframes winterFall{to{translate:-10vw 110vh;rotate:270deg}}
+.flyTeam{position:absolute;display:flex;align-items:end;animation:sleighRide 6s linear both;--sled:clamp(86px,18vmin,188px)}
+.sled{position:relative;width:var(--sled);aspect-ratio:1}
+.sled .kitty{position:absolute;height:80%;right:1%;top:0}
+.sled span{position:absolute;left:-5%;bottom:29%;font-size:calc(var(--sled)*.4)}
+.sled>svg:last-child{position:absolute;bottom:0;left:0;width:100%}
+.prancer{font-size:calc(var(--sled)*.66);scale:-1 1;animation:prance .6s alternate infinite}
+.flyTeam:before{content:'';position:absolute;left:24%;right:10%;bottom:28%;height:3px;background:gold}
+@keyframes prance{to{translate:0 -24%;rotate:12deg}}
+@keyframes sleighRide{0%{left:0;translate:-105%;bottom:8%;rotate:-12deg}30%{bottom:42%;rotate:-6deg}55%{bottom:32%;rotate:6deg}100%{left:104%;translate:0;bottom:79%;rotate:-23deg}}
+
+.sealAct{width:clamp(130px,32vmin,320px);position:absolute;bottom:6%;left:50%;translate:-50%;animation:rideIn 6s both}
+.beachBall{position:absolute;bottom:92%;width:44%;left:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 10%,transparent 11%),repeating-conic-gradient(#ffe968 0 45deg,#ff6155 45deg 90deg,#77edfc 90deg 135deg,#fff 135deg 180deg);box-shadow:inset -9px -10px 18px #5a144655;animation:noseBounce 6s both}
+@keyframes noseBounce{0%,18%,42%,66%,85%,100%{translate:0;animation-timing-function:ease-out}30%,54%,76%{translate:0 -29vh;animation-timing-function:ease-in}0%{rotate:0deg}100%{rotate:1080deg}}
+.ringStar{position:absolute;left:45%;top:0;font-size:5vmin;color:#ffeb53;text-shadow:0 0 7px #ff5883;animation:sealStar 1s 3.94s both}
+@keyframes sealStar{0%{transform:rotate(var(--angle)) translateY(-6vmin) scale(0)}to{transform:rotate(var(--angle)) translateY(-27vmin);opacity:0}}
+
+.skywriting>svg{bottom:50%;left:50%;translate:-50% 50%;width:min(100vw,150vh)}
+.skywriting path[pathLength]{stroke-dasharray:1;animation:drawLove 4.8s linear both}
+.skyMessage{position:absolute;left:50%;top:50%;translate:-50%;font-weight:800;color:#fff7eb;font-size:min(4.9vw,7.35vh);text-shadow:0 2px 8px #a41d75;animation:popWord 3s 2.6s both}
+@keyframes drawLove{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.photoStrip{position:absolute;left:50%;bottom:22%;translate:-50%;display:flex}
+.instant{position:relative;background:#fff7e5;color:#45214d;text-align:center;width:min(29vw,33vh);box-shadow:0 8px 25px #1f093a88;padding:2% 1.5%;font-size:clamp(14px,3vmin,32px);font-weight:700;rotate:var(--angle);animation:printPhoto 1s calc(.35s + var(--order)*1.15s) var(--ease) both}
+.instant>div{display:flex;align-items:end;justify-content:center;overflow:hidden;background:linear-gradient(145deg,var(--paper),#4b217e);aspect-ratio:1;margin-bottom:10%}
+.instant .kitty{width:61%;height:auto;margin:-4%}
+.instant:nth-child(2) .kitty:first-child{rotate:180deg;align-self:flex-start}
+.instant:nth-child(3) .kitty:first-child{rotate:16deg}
+.instant:nth-child(3) .kitty:last-child{rotate:-16deg}
+@keyframes printPhoto{0%{translate:0 -72vh;opacity:0;filter:brightness(3)}40%{filter:brightness(2)}100%{translate:0;opacity:1;filter:none}}
+.showTabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:#110c20;margin-top:14px}
+.showTabs button{flex:1;background:none;border:0}
+.showTabs button[aria-pressed=true]{background:#7448b8;color:white;box-shadow:0 2px 7px #0d041e66}
+@media(max-height:730px){.showList button{height:48px}.showList{margin-top:9px;gap:7px}.showMenu .soundRow{margin:7px 0}}
+
+.encore.deliveryFlight,.encore.coaster,.encore.carnival{animation-duration:10s}

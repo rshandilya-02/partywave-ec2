@@ -1,0 +1,100 @@
+﻿.soundRow{display:flex;align-items:center;justify-content:space-between;margin:14px 0;color:#dfd5fa}
+.soundRow button{height:34px;font-size:13px;gap:6px;padding:0 10px}
+.soundRow button[aria-pressed=true]{color:#78fbd9;background:#45edc016}
+.catMenu{max-height:92dvh;scrollbar-width:thin}
+.catMenu .tricks{gap:8px}
+.catMenu .tricks button{height:44px}
+@media(max-height:760px){
+ .catMenu .twins button{height:100px;gap:4px}
+ .catMenu .twins .kitty{height:61px}
+ .catMenu .tricks button{height:39px}
+ .catMenu>div{padding:15px}
+ .catMenu .twins,.soundRow{margin-top:10px}
+}
+.scatter{position:absolute;top:50%;left:50%}
+.scatter span{position:absolute;color:#ffdb4e;font-size:24px;text-shadow:0 0 12px currentColor;animation:scatter .86s var(--cue) ease-out both}
+.scatter span:nth-child(3n){color:#ff65de}
+.scatter span:nth-child(3n+1){color:#58ffef}
+@keyframes scatter{0%{transform:scale(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.stage .actor b{white-space:nowrap}
+.balloon{--cue:3.3s;--size:min(14vh,130px)}
+.balloon .actor{animation:ride 5s both}
+.helium{position:absolute;bottom:38%;left:76%;width:2px;height:82%;background:#fff6bd;transform-origin:bottom;animation:floatLine 5s both}
+.helium div{width:calc(.86 * var(--size));height:calc(1.04 * var(--size));border-radius:50% 50% 50% 50% / 43% 43% 57% 57%;background:radial-gradient(ellipse at 30% 22%,#fff 0%,#ff90d4 10%,#ff2082 45%,#a10757 90%);box-shadow:inset -5px -6px 14px #ff89be,0 0 26px #ff2b9077;position:absolute;bottom:100%;translate:-50%}
+.helium div:after{content:"";position:absolute;bottom:-6px;left:45%;border:6px solid transparent;border-bottom-color:#ff368e}
+.balloon .scatter{top:-85%;left:75%}
+.balloon .actor b{animation:popWord .52s 3.3s both}
+.balloon .right{animation:grip 5s both}
+@keyframes grip{12%,66%{transform:translateY(-14px)}72%,80%{transform:translateY(-29px) rotate(30deg)}}
+@keyframes ride{
+ 0%{transform:translate(-14vw,50vh)}
+ 13%{transform:translate(-14vw,0)}
+ 33%{transform:translate(0,-17vh) rotate(9deg)}
+ 56%{transform:translate(-6vw,-40vh) rotate(-8deg)}
+ 66%{transform:translate(4vw,-45vh) rotate(6deg)}
+ 70%{transform:translate(4vw,-45vh);animation-timing-function:ease-in}
+ 82%{transform:translate(4vw,0) scale(1.35,.56)}
+ 87%{transform:translate(4vw,-6vh) scale(.94,1.1)}
+ 92%{transform:translate(4vw,0)}
+ 100%{transform:translate(4vw,42vh)}
+}
+@keyframes floatLine{0%,35%{rotate:12deg}54%{rotate:-12deg}65%{scale:1.08}66%{scale:1.18;opacity:1}67%,100%{scale:0;opacity:0}}
+@keyframes popWord{0%,100%{scale:0}25%,70%{scale:1.25;rotate:10deg}}
+
+.saucer{position:absolute;top:9%;left:50%;translate:-50%;font-size:calc(var(--size)*1.5);line-height:1;animation:flyBy 5s both;filter:drop-shadow(0 0 16px #3affdf99)}
+.beam{position:absolute;z-index:-1;top:62%;left:0;width:100%;height:65vh;clip-path:polygon(37% 0,63% 0,100% 100%,0 100%);background:linear-gradient(#affff7,#5effcc42);transform-origin:top;animation:beam 5s both}
+.ufo .actor{animation:abduct 5s both}
+.ufo .kitty{animation:panic .22s alternate infinite}
+@keyframes flyBy{0%{transform:translateX(-70vw) rotate(-26deg)}20%,87%{transform:none}100%{transform:translateX(75vw) rotate(36deg)}}
+@keyframes beam{0%,18%,80%,100%{transform:scaleY(0)}24%,72%{transform:scaleY(1)}}
+@keyframes abduct{0%,100%{transform:translateY(45vh)}14%,26%,84%,92%{transform:none}62%{transform:translateY(-64vh) rotate(350deg) scale(0)}68%{transform:translateY(-60vh) rotate(360deg) scale(.2)}78%{transform:translateY(0) scale(1.3,.65)}}
+@keyframes panic{to{rotate:9deg}}
+
+.gift{--cue:2.1s}
+.gift .actor{animation:packageIn 5s both}
+.parcel,.lid{position:absolute;width:120%;left:-10%;bottom:0;height:86%;border:2px solid #ffaaed;border-radius:8px;background:linear-gradient(90deg,transparent 42%,#ffe07c 42% 58%,transparent 58%),linear-gradient(120deg,#f44eaa,#9021a9);box-shadow:0 5px 20px #56044e66}
+.lid{bottom:80%;height:25%;width:132%;left:-16%;font-size:calc(.51 * var(--size));line-height:0;text-align:center;animation:openGift 5s both}
+.gift .kitty{animation:peek 5s both;transform-origin:bottom}
+.gift .scatter{top:0}
+@keyframes packageIn{0%,100%{translate:0 45vh}13%,92%{translate:0 0}17%,36%{rotate:-6deg}26%,42%{rotate:6deg}50%,88%{rotate:0deg}}
+@keyframes openGift{0%,41%,82%,100%{transform:none}52%,73%{transform:translate(110%,-390%) rotate(128deg)}}
+@keyframes peek{0%,41%,77%,100%{transform:scale(.64)}51%{transform:translateY(-132%)}60%,71%{transform:translateY(-76%)}}
+
+.sneeze{--cue:2.5s}
+.sneeze .flake{position:absolute;left:39%;top:32%;font-size:calc(.3 * var(--size));color:white;text-shadow:0 0 7px cyan;animation:tickle 5s both}
+.sneeze .kitty{animation:achoo 5s both;transform-origin:bottom}
+.sneeze .actor b{animation:popWord .88s 2.5s both}
+.sneeze .scatter span:nth-child(n){color:#b5ffff}
+@keyframes tickle{0%{transform:translate(-24vw,-68vh)}28%{transform:translate(10vw,-20vh)}42%,49%{transform:translate(0,0)}50%,100%{opacity:0}}
+@keyframes achoo{18%,32%,40%{transform:scaleY(1.13) rotate(7deg)}26%,37%,49%{transform:scaleY(.85)}54%{transform:translate(-14vw,-20vh) rotate(-70deg)}74%{transform:translate(-17vw,0) rotate(-360deg)}100%{transform:translate(-17vw,0) rotate(-360deg)}}
+
+.dj{--cue:3.53s}
+.mixer{position:absolute;display:flex;align-items:center;justify-content:space-around;bottom:-10%;left:-24%;width:148%;height:45%;background:#261243;border:3px solid #54fff5;border-radius:13px;box-shadow:0 0 20px #77ffff99;transform:perspective(140px) rotateX(24deg)}
+.mixer span{width:27%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ff538f 25%,#101022 27% 50%,#54486b 52%,#070518 60%);border:2px dashed #fea0ea;animation:spin .6s linear infinite}
+.mixer em{color:#fff;background:none;animation:levels .25s infinite alternate}
+.dj .kitty{animation:mix 5s both}
+.dj .head{animation:nod .25s infinite alternate}
+.dj .paw{animation:scratch .25s infinite alternate}
+.dj .right{animation-delay:-.25s}
+.dj .actor b{animation:popWord 1s 3.5s both}
+@keyframes levels{to{scale:1 .45;color:#ff47c8}}
+@keyframes scratch{to{translate:0 17px;rotate:22deg}}
+@keyframes nod{to{translate:0 10px;rotate:8deg}}
+@keyframes mix{0%,70%{transform:none}88%,100%{transform:translateY(-13%) rotate(720deg)}}
+
+.portal{position:absolute;bottom:6%;translate:-50%;font-size:var(--size);line-height:1;rotate:180deg;animation:appear 5s both}
+.leftHat{left:26%}.rightHat{left:74%}
+.magic .actor{animation:teleport 5s both}
+.magic .scatter span{animation:scatter 1s 4 both}
+@keyframes appear{0%,100%{scale:0}9%,89%{scale:1}}
+@keyframes teleport{
+ 0%,20%{left:26%;transform:scale(0)}
+ 10%{left:26%;transform:translateY(-15vh) rotate(-15deg)}
+ 20.1%,40%{left:74%;transform:scale(0)}
+ 30%{left:74%;transform:translateY(-19vh) rotate(20deg)}
+ 40.1%,60%{left:26%;transform:scale(0)}
+ 50%{left:26%;transform:translateY(-21vh) rotate(-25deg)}
+ 60.1%,100%{left:74%;transform:scale(0)}
+ 73%{left:74%;transform:translateY(-31vh) rotate(360deg)}
+ 87%{left:74%;transform:translateY(-7vh) rotate(360deg)}
+}
