@@ -101,3 +101,6 @@ html.hunting{scroll-behavior:auto;overscroll-behavior:none;overflow-anchor:none}
 .huntMixer span{grid-column:1/-1;text-align:left;color:#f6c6eb;font-size:14px}
 .huntMixer input{width:100%;padding:0;accent-color:#6cf1d5}
 @media(max-width:440px){.huntHud button{width:32px;height:34px}.huntHud{gap:4px}.huntCount{font-size:14px}.huntClue{font-size:11px}}
+.huntWorld:focus{outline:none}
+.hunt[data-firing="yes"] .KeyJ{color:#351333;background:#ffdf75;box-shadow:0 0 14px #ffcf5480}
+@media(min-width:761px) and (max-width:890px){.huntKeys{gap:6px;padding:6px;font-size:13px}.huntKeys button{padding:0 6px;font-size:13px}}

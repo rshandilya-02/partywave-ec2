@@ -182,3 +182,40 @@ test('a shot facing the edge stays visible and holding fire repeats',()=>{
  assert.equal(g.shots.length,3)
  assert.ok(g.shots.every(s=>s.x>17))
 })
+
+import {createActionInput} from './huntInput.js'
+const inputEvent=(type,code,more={})=>({
+ type,code,preventDefault(){},stopPropagation(){},...more
+})
+test('keyboard actions handle missing keydown or keyup without double toggles',()=>{
+ const g=setup()
+ const input=createActionInput(code=>command(g,code))
+ input.handle(inputEvent('keydown','KeyK'),true)
+ input.handle(inputEvent('keydown','KeyK',{repeat:true}),true)
+ assert.equal(g.ball,true)
+ // Lost keyup, followed by a fresh press.
+ input.handle(inputEvent('keydown','KeyK'),true)
+ input.handle(inputEvent('keyup','KeyK'),true)
+ assert.equal(g.ball,false)
+ input.handle(inputEvent('keyup','KeyK'),true)
+ assert.equal(g.ball,true)
+ input.handle(inputEvent('keyup','KeyJ'),true)
+ advance(g,.03)
+ assert.equal(g.shots.length,1)
+})
+test('keyboard alternatives, held fire, pause, key-only and legacy events',()=>{
+ const triggers=[]
+ const input=createActionInput(code=>triggers.push(code))
+ input.handle(inputEvent('keydown','KeyZ'),true)
+ input.handle(inputEvent('keydown','KeyJ'),true)
+ input.handle(inputEvent('keyup','KeyJ'),true)
+ assert.ok(input.firing())
+ input.clear()
+ assert.ok(!input.firing())
+ input.handle(inputEvent('keydown','KeyK'),false)
+ input.handle(inputEvent('keydown','KeyX',{ctrlKey:true}),true)
+ input.handle(inputEvent('keydown','KeyX'),true)
+ input.handle(inputEvent('keydown','Unidentified',{keyCode:74}),true)
+ input.handle(inputEvent('keydown','',{key:'K'}),true)
+ assert.deepEqual(triggers,['KeyJ','KeyJ','KeyK','KeyJ','KeyK'])
+})

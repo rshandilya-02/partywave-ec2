@@ -6,6 +6,7 @@ import {SoundButton} from './Encore'
 import {playScore,unlock} from './catAudio'
 import {clamp,command,measureWorld,newGame,reflow,step,stepTime} from './hunt'
 import {draw} from './huntDraw'
+import {createActionInput} from './huntInput'
 import {areaAt,zones,goal,travel,depth} from './huntZones'
 import HuntAtlas from './HuntAtlas'
 import './hunt.css'
@@ -18,7 +19,7 @@ const controls=[
 const gameKeys=new Set(controls.map(c=>c[0]))
 function gameCode(e){
  const letter=e.key?.toLowerCase()
- if(['j','k','m'].includes(letter))return 'Key'+letter.toUpperCase()
+ if(letter==='m')return 'KeyM'
  if(letter===' ')return 'Space'
  return e.code||e.key
 }
@@ -76,11 +77,12 @@ function Hunt({initialCat,exit}){
 
  function go(mode){
   state.keys.clear()
+  state.actions?.clear()
   if(state.game)state.game.fire=false
   state.mode=mode
   soundtrack(mode)
   setPhase(mode)
-  if(mode==='playing')dialog.current.focus({preventScroll:true})
+  if(mode==='playing')board.current.focus({preventScroll:true})
  }
  function start(){
   unlock()
@@ -112,7 +114,11 @@ function Hunt({initialCat,exit}){
  }
  function press(code){
   if(state.mode!=='playing'||state.keys.has(code))return
-  state.keys.add(code);command(state.game,code)
+  state.keys.add(code)
+  trigger(code)
+ }
+ function trigger(code){
+  command(state.game,code)
   if(code==='KeyK')playScore('rollSwitch')
  }
 
@@ -131,7 +137,10 @@ function Hunt({initialCat,exit}){
   for(const node of document.querySelectorAll('header,.heading,.screen,.layout,aside,.partyBar'))observer.observe(node)
   const resize=()=>{dirty=true}
   function pause(){if(state.mode==='playing')go('paused')}
+  const actions=createActionInput(trigger)
+  state.actions=actions
   function keyDown(e){
+   if(actions.handle(e,state.mode==="playing"))return
    if(e.altKey||e.metaKey||e.ctrlKey)return
    const code=gameCode(e)
    if(code==='Escape'){
@@ -149,7 +158,10 @@ function Hunt({initialCat,exit}){
     if(!e.repeat)press(code)
    }
   }
-  const keyUp=e=>state.keys.delete(gameCode(e))
+  function keyUp(e){
+   if(actions.handle(e,state.mode==="playing"))return
+   state.keys.delete(gameCode(e))
+  }
   function loop(now){
    frame=requestAnimationFrame(loop)
    const elapsed=Math.min(.06,(now-last)/1000)
@@ -168,7 +180,10 @@ function Hunt({initialCat,exit}){
    if(state.mode!=='playing')return
    lag+=elapsed
    const found=g.found,shots=g.cool,breaks=g.breaks,impact=g.impact
+   const fromKeyboard=actions.firing()&&!state.keys.has("KeyJ")
+   if(fromKeyboard)state.keys.add("KeyJ")
    while(lag>=stepTime){step(g,state.keys);lag-=stepTime}
+   if(fromKeyboard)state.keys.delete("KeyJ")
    if(g.won){go('won');playScore('huntWin')}
    else if(g.found!==found)playScore(g.found===goal?'huntOpen':'huntStar')
    else if(g.breaks>breaks)playScore('huntBreak')
@@ -188,6 +203,7 @@ function Hunt({initialCat,exit}){
    window.scrollTo(0,Math.round(offset))
    state.snap=false
    draw(ctx,g,scrollY,innerHeight)
+   el.dataset.firing=g.cool>.055?'yes':'no'
    const avatar=actor.current
    avatar.style.opacity=g.immune>0&&Math.sin(g.time*28)>0?'.55':'1'
    avatar.dataset.action=g.ball?'ball':g.rope?'climb':!g.ground?'air':Math.abs(g.vx)>25?'run':'idle'
@@ -218,7 +234,7 @@ function Hunt({initialCat,exit}){
  const playing=phase==='playing'
  return <dialog ref={dialog} className="hunt" aria-label="Starlight gift hunt" onCancel={e=>{e.preventDefault();exit()}}>
   <audio ref={music} loop preload="none" src="/lantern-meadow.wav"/>
-  <canvas ref={board} className="huntWorld"/>
+  <canvas ref={board} className="huntWorld" tabIndex={-1} role="application" aria-label="Starlight hunt. J or Z shoots, K or X rolls."/>
   <div className="huntActor" ref={actor} hidden={phase==='choose'}><div><Kitty cat={cat}/></div></div>
   {playing&&<>
    <div className="huntHud">
@@ -233,8 +249,8 @@ function Hunt({initialCat,exit}){
    <div className="huntKeys">
     <span>← → Move</span><span>↑ ↓ Climb / drop</span>
     <button {...actionProps("Space")}>Space Jump</button>
-    <button className="KeyJ" {...actionProps("KeyJ")}><Star/>J Shoot</button>
-    <button className="KeyK" aria-pressed={info.ball} {...actionProps("KeyK")}><CircleDot/>K {info.ball?"Unroll":"Roll"}</button>
+    <button className="KeyJ" {...actionProps("KeyJ")}><Star/>J / Z Shoot</button>
+    <button className="KeyK" aria-pressed={info.ball} {...actionProps("KeyK")}><CircleDot/>K / X {info.ball?"Unroll":"Roll"}</button>
     <button onClick={()=>go("map")}>M Map</button>
    </div>
    <div className="huntTouch">{controls.map(([code,Icon,label])=>
@@ -247,13 +263,13 @@ function Hunt({initialCat,exit}){
     <label>SECRET GAME</label><h2>Starlight hunt</h2>
     <p>Find 12 stars across four areas. Drop through the room floor to explore the worlds below.</p>
     <div className="twins">{['ginger','midnight'].map(id=><button key={id} aria-pressed={id===cat} onClick={()=>choose(id)}><Kitty cat={id}/>{id==='ginger'?'Ginger':'Midnight'}</button>)}</div>
-    <p className="huntInstructions">Use ← → to run and Space to jump. Climb mint ropes with ↑ ↓ or press ↓ on a ledge to drop through. Hold J to break crystals and pop pink puffs. Roll with K. M opens the map.</p>
+    <p className="huntInstructions">Use ← → to run and Space to jump. Climb mint ropes with ↑ ↓ or press ↓ on a ledge to drop through. Hold J or Z to shoot. Press K or X to roll. M opens the map.</p>
     <button className="primary" onClick={start}><Play/>Start hunt</button>
    </>}
    {phase==='map'&&<HuntAtlas game={state.game} warp={warp} resume={()=>go('playing')}/>}
    {phase==='paused'&&<>
     <label>STARLIGHT HUNT</label><h2>Taking a breather</h2>
-    <p>Climb at a mint edge, jump between ledges or fire a star with J. Press M to check the map.</p>
+    <p>Climb at a mint edge, jump between ledges or fire with J or Z. Roll with K or X. Press M to check the map.</p>
     <div className="huntMixer">
      <span>Lantern Meadow</span>
      <button className="huntMusic" aria-pressed={enabled&&!audioError} onClick={toggleMusic}><Music2/>{audioError?"Retry music":enabled?"Music on":"Music off"}</button>
@@ -279,10 +295,3 @@ function Hunt({initialCat,exit}){
   </section></div>}
  </dialog>
 }
-
-
-
-
-
-
-
